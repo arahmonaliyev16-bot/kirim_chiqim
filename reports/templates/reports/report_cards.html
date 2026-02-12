@@ -1,0 +1,65 @@
+{% if report %}
+<div class="row g-4 mb-4">
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 text-center p-3">
+            <h6 class="text-muted">Total Income</h6>
+            <h4 class="text-success fw-bold">{{ report.income|floatformat:2 }}</h4>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 text-center p-3">
+            <h6 class="text-muted">Total Expense</h6>
+            <h4 class="text-danger fw-bold">{{ report.expense|floatformat:2 }}</h4>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card shadow-sm border-0 text-center p-3">
+            <h6 class="text-muted">Net Balance</h6>
+            {% if report.balance >= 0 %}
+                <h4 class="text-success fw-bold">{{ report.balance|floatformat:2 }}</h4>
+            {% else %}
+                <h4 class="text-danger fw-bold">{{ report.balance|floatformat:2 }}</h4>
+            {% endif %}
+        </div>
+    </div>
+</div>
+
+<div class="card shadow-sm">
+    <div class="card-header bg-light fw-bold">Category Breakdown</div>
+    <div class="card-body table-responsive">
+        {% if report.income_by_category or report.expense_by_category %}
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Category</th>
+                    <th>Income</th>
+                    <th>Expense</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for item in report.income_by_category %}
+                <tr>
+                    <td>{{ item.category__name }}</td>
+                    <td class="text-success">{{ item.total|floatformat:2 }}</td>
+                    <td>-</td>
+                </tr>
+                {% endfor %}
+                {% for item in report.expense_by_category %}
+                <tr>
+                    <td>{{ item.category__name }}</td>
+                    <td>-</td>
+                    <td class="text-danger">{{ item.total|floatformat:2 }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% else %}
+        <div class="alert alert-info text-center mb-0">No category data available.</div>
+        {% endif %}
+    </div>
+</div>
+{% else %}
+<div class="alert alert-warning text-center">
+    No report data available for this period.
+</div>
+{% endif %}

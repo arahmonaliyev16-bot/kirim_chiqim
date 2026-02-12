@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Language: en\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Dashboard
+msgid "Dashboard"
+msgstr "Dashboard"
+
+msgid "Total Balance"
+msgstr "Total Balance"
+
+msgid "Wallet Details"
+msgstr "Wallet Details"
+
+msgid "Wallet"
+msgstr "Wallet"
+
+msgid "Balance"
+msgstr "Balance"
+
+msgid "Currency"
+msgstr "Currency"
+
+msgid "Last Transactions"
+msgstr "Last Transactions"
+
+msgid "Date"
+msgstr "Date"
+
+msgid "Type"
+msgstr "Type"
+
+msgid "Category"
+msgstr "Category"
+
+msgid "From"
+msgstr "From"
+
+msgid "To"
+msgstr "To"
+
+msgid "Amount"
+msgstr "Amount"
+
+msgid "Note"
+msgstr "Note"
+
+msgid "Income"
+msgstr "Income"
+
+msgid "Expense"
+msgstr "Expense"
+
+msgid "Transfer"
+msgstr "Transfer"
+
+msgid "No transactions yet"
+msgstr "No transactions yet"
+
+msgid "No wallets yet"
+msgstr "No wallets yet"
+
+# Reports - Daily
+msgid "Daily Report"
+msgstr "Daily Report"
+
+msgid "Total Income"
+msgstr "Total Income"
+
+msgid "Total Expense"
+msgstr "Total Expense"
+
+msgid "Net Balance"
+msgstr "Net Balance"
+
+msgid "Category Breakdown"
+msgstr "Category Breakdown"
+
+msgid "No category data available."
+msgstr "No category data available."
+
+msgid "No report data available for today."
+msgstr "No report data available for today."
+
+# Reports - Weekly
+msgid "Weekly Report"
+msgstr "Weekly Report"
+
+msgid "This Week"
+msgstr "This Week"
+
+# Reports - Monthly
+msgid "Monthly Report"
+msgstr "Monthly Report"
+
+msgid "Month"
+msgstr "Month"
+
+# Reports - Range
+msgid "Range Report"
+msgstr "Range Report"
+
+msgid "Select a Date Range"
+msgstr "Select a Date Range"
+
+msgid "Generate"
+msgstr "Generate"

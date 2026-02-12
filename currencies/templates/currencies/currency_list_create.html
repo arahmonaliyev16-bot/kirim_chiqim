@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Currencies{% endblock %}
+
+{% block content %}
+<div class="row">
+    <!-- Currency List -->
+    <div class="col-md-7">
+        <div class="card shadow-sm mb-4">
+            <div class="card-header bg-primary text-white">
+                <h4>Currencies</h4>
+            </div>
+            <div class="card-body">
+                {% if currencies %}
+                <ul class="list-group">
+                    {% for currency in currencies %}
+                    <li class="list-group-item d-flex justify-content-between align-items-center">
+                        {{ currency.name }} ({{ currency.code }})
+                    </li>
+                    {% endfor %}
+                </ul>
+                {% else %}
+                <p class="text-muted">No currencies found. Add a new one below.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Currency Create Form -->
+    <div class="col-md-5">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white text-center">
+                <h4>Add Currency</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success w-100">Add Currency</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Language: uz\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Dashboard
+msgid "Dashboard"
+msgstr "Boshqaruv paneli"
+
+msgid "Total Balance"
+msgstr "Umumiy Hisobingiz"
+
+msgid "Wallet Details"
+msgstr "Walletlar bo‘yicha tafsilot"
+
+msgid "Wallet"
+msgstr "Wallet"
+
+msgid "Balance"
+msgstr "Balans"
+
+msgid "Currency"
+msgstr "Valyuta"
+
+msgid "Last Transactions"
+msgstr "So‘nggi tranzaksiyalar"
+
+msgid "Date"
+msgstr "Sana"
+
+msgid "Type"
+msgstr "Turi"
+
+msgid "Category"
+msgstr "Kategoriya"
+
+msgid "From"
+msgstr "Kimdan"
+
+msgid "To"
+msgstr "Kimga"
+
+msgid "Amount"
+msgstr "Miqdor"
+
+msgid "Note"
+msgstr "Izoh"
+
+msgid "Income"
+msgstr "Daromad"
+
+msgid "Expense"
+msgstr "Xarajat"
+
+msgid "Transfer"
+msgstr "O‘tkazma"
+
+msgid "No transactions yet"
+msgstr "Hali tranzaksiyalar mavjud emas"
+
+msgid "No wallets yet"
+msgstr "Sizda hali walletlar mavjud emas"
+
+# Reports - Daily
+msgid "Daily Report"
+msgstr "Kunlik hisobot"
+
+msgid "Total Income"
+msgstr "Umumiy daromad"
+
+msgid "Total Expense"
+msgstr "Umumiy xarajat"
+
+msgid "Net Balance"
+msgstr "Sof balans"
+
+msgid "Category Breakdown"
+msgstr "Kategoriya bo‘yicha tafsilot"
+
+msgid "No category data available."
+msgstr "Kategoriya ma’lumotlari mavjud emas"
+
+msgid "No report data available for today."
+msgstr "Bugungi kun uchun hisobot mavjud emas"
+
+# Reports - Weekly
+msgid "Weekly Report"
+msgstr "Haftalik hisobot"
+
+msgid "This Week"
+msgstr "Joriy hafta"
+
+# Reports - Monthly
+msgid "Monthly Report"
+msgstr "Oylik hisobot"
+
+msgid "Month"
+msgstr "Oy"
+
+# Reports - Range
+msgid "Range Report"
+msgstr "Oraliq hisobot"
+
+msgid "Select a Date Range"
+msgstr "Sana oraliğini tanlang"
+
+msgid "Generate"
+msgstr "Hosil qilish"

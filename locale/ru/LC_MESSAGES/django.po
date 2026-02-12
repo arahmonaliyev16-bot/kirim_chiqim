@@ -1,0 +1,110 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: PACKAGE VERSION\n"
+"Language: ru\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+# Dashboard
+msgid "Dashboard"
+msgstr "Панель управления"
+
+msgid "Total Balance"
+msgstr "Общий баланс"
+
+msgid "Wallet Details"
+msgstr "Детали кошельков"
+
+msgid "Wallet"
+msgstr "Кошелёк"
+
+msgid "Balance"
+msgstr "Баланс"
+
+msgid "Currency"
+msgstr "Валюта"
+
+msgid "Last Transactions"
+msgstr "Последние транзакции"
+
+msgid "Date"
+msgstr "Дата"
+
+msgid "Type"
+msgstr "Тип"
+
+msgid "Category"
+msgstr "Категория"
+
+msgid "From"
+msgstr "От"
+
+msgid "To"
+msgstr "Кому"
+
+msgid "Amount"
+msgstr "Сумма"
+
+msgid "Note"
+msgstr "Примечание"
+
+msgid "Income"
+msgstr "Доход"
+
+msgid "Expense"
+msgstr "Расход"
+
+msgid "Transfer"
+msgstr "Перевод"
+
+msgid "No transactions yet"
+msgstr "Транзакции пока отсутствуют"
+
+msgid "No wallets yet"
+msgstr "Кошельки отсутствуют"
+
+# Reports - Daily
+msgid "Daily Report"
+msgstr "Ежедневный отчет"
+
+msgid "Total Income"
+msgstr "Общий доход"
+
+msgid "Total Expense"
+msgstr "Общие расходы"
+
+msgid "Net Balance"
+msgstr "Чистый баланс"
+
+msgid "Category Breakdown"
+msgstr "Разбивка по категориям"
+
+msgid "No category data available."
+msgstr "Данные по категориям отсутствуют"
+
+msgid "No report data available for today."
+msgstr "Данные за сегодня отсутствуют"
+
+# Reports - Weekly
+msgid "Weekly Report"
+msgstr "Еженедельный отчет"
+
+msgid "This Week"
+msgstr "На этой неделе"
+
+# Reports - Monthly
+msgid "Monthly Report"
+msgstr "Ежемесячный отчет"
+
+msgid "Month"
+msgstr "Месяц"
+
+# Reports - Range
+msgid "Range Report"
+msgstr "Отчет за диапазон"
+
+msgid "Select a Date Range"
+msgstr "Выберите диапазон дат"
+
+msgid "Generate"
+msgstr "Создать"

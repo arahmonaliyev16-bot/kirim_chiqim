@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Monthly Report{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Monthly Report</h3>
+        <span class="text-muted">
+            {% if selected_month %}
+                {{ selected_month }}
+            {% else %}
+                This Month
+            {% endif %}
+        </span>
+    </div>
+
+    <!-- MONTH PICKER -->
+    <form method="get" class="mb-3">
+        <input type="month" name="month" class="form-control w-auto d-inline-block" value="{{ selected_month }}">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </form>
+
+    <!-- MONTH DAYS DISPLAY -->
+<!--    <div class="mb-4">-->
+<!--        {% for day in month_days %}-->
+<!--            <span class="badge bg-secondary me-1">{{ day|date:"M" }}</span>-->
+<!--        {% endfor %}-->
+<!--    </div>-->
+
+    {% include 'reports/report_cards.html' %}
+
+</div>
+{% endblock %}

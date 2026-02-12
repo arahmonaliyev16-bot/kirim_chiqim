@@ -1,0 +1,25 @@
+/* Chap ustun menyu */
+.navbar-nav.flex-column {
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    width: 160px;
+    height: calc(100% - 20px);
+    background-color: #f0f0f0;
+    padding: 10px;
+    overflow-y: auto;
+    border-radius: 5px;
+}
+
+/* Chap ustun ichidagi linklar */
+.navbar-nav.flex-column .nav-link {
+    display: block;
+    padding: 8px 12px;
+    border-radius: 4px;
+    color: #333;
+}
+
+.navbar-nav.flex-column .nav-link:hover {
+    background-color: #ddd;
+    text-decoration: none;
+}

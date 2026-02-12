@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Weekly Report{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Weekly Report</h3>
+        <span class="text-muted">
+            {% if report.start_date and report.end_date %}
+                {{ report.start_date|date:"d M Y" }} - {{ report.end_date|date:"d M Y" }}
+            {% else %}
+                This Week
+            {% endif %}
+        </span>
+    </div>
+
+    <!-- WEEK PICKER -->
+    <form method="get" class="mb-3">
+        <input type="week" name="week" class="form-control w-auto d-inline-block" value="{{ selected_week }}">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </form>
+
+    <!-- WEEK DAYS DISPLAY -->
+<!--    <div class="mb-4">-->
+<!--        {% for day in week_days %}-->
+<!--            <span class="badge bg-secondary me-1">{{ day|date:"D"|slice:":2" }}</span>-->
+<!--        {% endfor %}-->
+<!--    </div>-->
+
+    {% include 'reports/report_cards.html' %}
+
+</div>
+{% endblock %}

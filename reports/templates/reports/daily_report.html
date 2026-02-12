@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Daily Report{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- PAGE HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Daily Report</h3>
+        <span class="text-muted">
+            {% if selected_date %}
+                {{ selected_date|date:"d M Y" }}
+            {% else %}
+                Today
+            {% endif %}
+        </span>
+    </div>
+
+    <!-- DATE PICKER -->
+    <form method="get" class="mb-4">
+        <input type="date" name="date" class="form-control w-auto d-inline-block" value="{{ selected_date }}">
+        <button type="submit" class="btn btn-primary">Show</button>
+    </form>
+
+    {% if report %}
+    <!-- SUMMARY CARDS -->
+    <div class="row g-4 mb-4">
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Total Income</h6>
+                <h4 class="text-success fw-bold">{{ report.income|floatformat:2 }}</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Total Expense</h6>
+                <h4 class="text-danger fw-bold">{{ report.expense|floatformat:2 }}</h4>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card shadow-sm border-0 text-center p-3">
+                <h6 class="text-muted">Net Balance</h6>
+                {% if report.balance >= 0 %}
+                    <h4 class="text-success fw-bold">{{ report.balance|floatformat:2 }}</h4>
+                {% else %}
+                    <h4 class="text-danger fw-bold">{{ report.balance|floatformat:2 }}</h4>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- CATEGORY BREAKDOWN -->
+    <div class="card shadow-sm">
+        <div class="card-header bg-light fw-bold">Category Breakdown</div>
+        <div class="card-body table-responsive">
+            {% if report.income_by_category or report.expense_by_category %}
+            <table class="table table-hover mb-0">
+                <thead>
+                    <tr>
+                        <th>Category</th>
+                        <th>Income</th>
+                        <th>Expense</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in report.income_by_category %}
+                    <tr>
+                        <td>{{ item.category__name }}</td>
+                        <td class="text-success">{{ item.total|floatformat:2 }}</td>
+                        <td>-</td>
+                    </tr>
+                    {% endfor %}
+                    {% for item in report.expense_by_category %}
+                    <tr>
+                        <td>{{ item.category__name }}</td>
+                        <td>-</td>
+                        <td class="text-danger">{{ item.total|floatformat:2 }}</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <div class="alert alert-info text-center mb-0">No category data available.</div>
+            {% endif %}
+        </div>
+    </div>
+    {% else %}
+    <div class="alert alert-warning text-center">
+        No report data available for this day.
+    </div>
+    {% endif %}
+</div>
+{% endblock %}

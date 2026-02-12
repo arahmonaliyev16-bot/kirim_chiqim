@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Category Detail{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-6">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white text-center">
+                <h4>{{ category.name }}</h4>
+            </div>
+            <div class="card-body">
+                <form method="post">
+                    {% csrf_token %}
+                    <div class="mb-3">
+                        <label for="name" class="form-label">Edit Category Name</label>
+                        <input type="text" name="name" class="form-control" id="name" value="{{ category.name }}" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100">Update</button>
+                </form>
+                <form method="post" action="{% url 'categories:category_detail' category.id %}" class="mt-3">
+                    {% csrf_token %}
+                    <input type="hidden" name="_method" value="delete">
+                    <button type="submit" class="btn btn-danger w-100">Delete Category</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

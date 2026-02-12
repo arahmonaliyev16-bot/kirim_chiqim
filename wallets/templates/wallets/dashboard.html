@@ -1,0 +1,152 @@
+{% extends 'base.html' %}
+{% load static %}
+{% load i18n %}
+
+{% block title %}{% trans "Dashboard" %}{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+
+    <!-- Umumiy hisob kartasi -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm text-center p-4">
+                <h4>{% trans "Total Balance" %}</h4>
+                <h2 class="fw-bold">{{ total_balance_som|floatformat:2 }} UZS</h2>
+            </div>
+        </div>
+    </div>
+
+    <!-- Walletlar bo‘yicha tafsilot -->
+    <div class="row justify-content-center mb-4">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">{% trans "Wallet Details" %}</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Wallet" %}</th>
+                                <th>{% trans "Balance" %} (UZS)</th>
+                                <th>{% trans "Currency" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for wallet in wallet_data %}
+                            <tr>
+                                <td>{{ wallet.name }}</td>
+                                <td>{{ wallet.balance_som|floatformat:2 }}</td>
+                                <td>{{ wallet.currency }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="3" class="text-center text-muted">
+                                    {% trans "No wallets yet" %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- So‘nggi 15 transaction -->
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow-sm p-3">
+                <h5 class="mb-3">{% trans "Last Transactions" %}</h5>
+                <div class="table-responsive">
+                    <table class="table table-hover align-middle">
+                        <thead class="table-light">
+                            <tr>
+                                <th>{% trans "Date" %}</th>
+                                <th>{% trans "Type" %}</th>
+                                <th>{% trans "Category" %}</th>
+                                <th>{% trans "From" %}</th>
+                                <th>{% trans "To" %}</th>
+                                <th>{% trans "Amount" %}</th>
+                                <th>{% trans "Note" %}</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for txn in transactions %}
+                            <tr>
+                                <td>{{ txn.created_at|date:"d-m-Y H:i" }}</td>
+
+                                <td>
+                                    {% if txn.transaction_type == 'income' %}
+                                        <span class="badge bg-success">{% trans "Income" %}</span>
+                                    {% elif txn.transaction_type == 'expense' %}
+                                        <span class="badge bg-danger">{% trans "Expense" %}</span>
+                                    {% else %}
+                                        <span class="badge bg-warning text-dark">{% trans "Transfer" %}</span>
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if txn.category %}
+                                        {{ txn.category.name }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if txn.from_wallet %}
+                                        {{ txn.from_wallet.name }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td>
+                                    {% if txn.to_wallet %}
+                                        {{ txn.to_wallet.name }}
+                                    {% else %}
+                                        -
+                                    {% endif %}
+                                </td>
+
+                                <td class="fw-bold">
+                                    {% if txn.transaction_type == 'income' %}
+                                        <span class="text-success">
+                                            + {{ txn.amount|floatformat:2 }}
+                                            {% if txn.to_wallet %}
+                                                {{ txn.to_wallet.currency.symbol }}
+                                            {% endif %}
+                                        </span>
+                                    {% elif txn.transaction_type == 'expense' %}
+                                        <span class="text-danger">
+                                            - {{ txn.amount|floatformat:2 }}
+                                            {% if txn.from_wallet %}
+                                                {{ txn.from_wallet.currency.symbol }}
+                                            {% endif %}
+                                        </span>
+                                    {% else %}
+                                        {{ txn.amount|floatformat:2 }}
+                                        {% if txn.from_wallet %}
+                                            {{ txn.from_wallet.currency.symbol }}
+                                        {% endif %}
+                                    {% endif %}
+                                </td>
+
+                                <td>{{ txn.note|default:"-" }}</td>
+                            </tr>
+                            {% empty %}
+                            <tr>
+                                <td colspan="7" class="text-center text-muted">
+                                    {% trans "No transactions yet" %}
+                                </td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</div>
+{% endblock %}

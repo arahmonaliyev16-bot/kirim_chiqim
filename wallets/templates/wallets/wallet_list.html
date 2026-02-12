@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Wallets{% endblock %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8">
+        <div class="card shadow-sm">
+            <div class="card-header bg-primary text-white">
+                <h4>Your Wallets</h4>
+            </div>
+            <div class="card-body">
+                {% if wallets %}
+                <table class="table table-hover">
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Balance</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        {% for wallet in wallets %}
+                        <tr>
+                            <td>{{ wallet.name }}</td>
+                            <td>{{ wallet.balance|floatformat:2 }}</td>
+                            <td>
+                                <form method="post" action="{% url 'wallets:delete' wallet.id %}" style="display:inline;">
+                                    {% csrf_token %}
+                                    <button type="submit" class="btn btn-sm btn-danger">Delete</button>
+                                </form>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                <p class="text-muted">No wallets found. Create a new one below.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Wallet Form -->
+    <div class="col-md-4">
+        <div class="card shadow-sm">
+            <div class="card-header bg-success text-white text-center">
+                <h4>Create Wallet</h4>
+            </div>
+            <div class="card-body">
+                <form method="post" action="{% url 'wallets:create' %}">
+                    {% csrf_token %}
+                    {{ form.as_p }}
+                    <button type="submit" class="btn btn-success w-100">Add Wallet</button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -1,0 +1,135 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}Transactions{% endblock %}
+
+{% block content %}
+<div class="container mt-4">
+
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h3 class="fw-bold">Transactions</h3>
+        <a href="{% url 'transactions:create' %}" class="btn btn-primary">
+            + Add Transaction
+        </a>
+    </div>
+
+    {% if transactions %}
+    <div class="card shadow-sm">
+        <div class="card-body table-responsive">
+
+            <table class="table table-hover align-middle">
+                <thead class="table-light">
+                    <tr>
+                        <th>Date</th>
+                        <th>Type</th>
+                        <th>Category</th>
+                        <th>From</th>
+                        <th>To</th>
+                        <th>Amount</th>
+                        <th>Note</th>
+                        <th></th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for txn in transactions %}
+                    <tr>
+
+                        <!-- DATE -->
+                        <td>{{ txn.date|date:"d M Y" }}</td>
+
+                        <!-- TYPE -->
+                        <td>
+                            {% if txn.transaction_type == 'income' %}
+                                <span class="badge bg-success">Income</span>
+                            {% elif txn.transaction_type == 'expense' %}
+                                <span class="badge bg-danger">Expense</span>
+                            {% else %}
+                                <span class="badge bg-warning text-dark">Transfer</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- CATEGORY -->
+                        <td>
+                            {% if txn.category %}
+                                {{ txn.category.name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <!-- FROM WALLET -->
+                        <td>
+                            {% if txn.from_wallet %}
+                                {{ txn.from_wallet.name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <!-- TO WALLET -->
+                        <td>
+                            {% if txn.to_wallet %}
+                                {{ txn.to_wallet.name }}
+                            {% else %}
+                                -
+                            {% endif %}
+                        </td>
+
+                        <!-- AMOUNT -->
+                        <td class="fw-bold">
+                            {% if txn.transaction_type == 'income' %}
+                                <span class="text-success">
+                                    + {{ txn.amount }}
+                                    {% if txn.to_wallet %}
+                                        {{ txn.to_wallet.currency.symbol }}
+                                    {% endif %}
+                                </span>
+
+                            {% elif txn.transaction_type == 'expense' %}
+                                <span class="text-danger">
+                                    - {{ txn.amount }}
+                                    {% if txn.from_wallet %}
+                                        {{ txn.from_wallet.currency.symbol }}
+                                    {% endif %}
+                                </span>
+
+                            {% else %}
+                                {{ txn.amount }}
+                                {% if txn.from_wallet %}
+                                    {{ txn.from_wallet.currency.symbol }}
+                                {% endif %}
+                            {% endif %}
+                        </td>
+
+
+                        <!-- NOTE -->
+                        <td>
+                            {{ txn.note|default:"-" }}
+                        </td>
+
+                        <!-- DELETE -->
+                        <td>
+                            <form method="post" action="{% url 'transactions:delete' txn.id %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </button>
+                            </form>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+        </div>
+    </div>
+
+    {% else %}
+        <div class="alert alert-info text-center">
+            No transactions yet.
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}
